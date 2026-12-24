@@ -1,0 +1,4 @@
+/src/** -text
+*.isl -text
+*.iss -text
+*.zip binary

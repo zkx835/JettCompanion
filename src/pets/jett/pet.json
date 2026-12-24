@@ -1,0 +1,54 @@
+{
+  "id": "jett",
+  "displayName": "Jett",
+  "description": "捷风桌面伙伴：动画、风系技能、实用工具与可配置 AI 聊天。",
+  "spritesheetPath": "spritesheet.webp",
+  "frameWidth": 192,
+  "frameHeight": 208,
+  "sheetCols": 8,
+  "displayScale": 1.0,
+  "animFps": 8,
+  "pollIntervalMs": 2000,
+  "thinkingStatuses": [
+    "thinking"
+  ],
+  "thinkingFps": 4,
+  "runningFps": 4,
+  "hoverAction": "waiting",
+  "hoverRepeat": 1,
+  "hoverFps": 1,
+  "completedRepeat": 2,
+  "idleCycle": [
+    "idle",
+    "review"
+  ],
+  "idleAltFps": 0.4,
+  "reviewFps": 16,
+  "idleSwitchMinMs": 1250,
+  "idleSwitchMaxMs": 10000,
+  "bubbleTimeoutMs": 15000,
+  "idleNudgeMin": 30,
+  "idleNudgeMsg": "还没忙完吗？我在这儿等着。",
+  "sitEnabled": false,
+  "layout": {
+    "waiting": [
+      6,
+      6,
+      "once"
+    ]
+  },
+  "agentLinkEnabled": false,
+  "agentLinkTimeoutMs": 8000,
+  "agentLinkThinkingStatuses": [
+    "thinking"
+  ],
+  "hermesEnabled": false,
+  "traeEnabled": false,
+  "failedGraceMs": 2000,
+  "wbCancelSuppressMs": 30000,
+  "wbActiveFreshMs": 120000,
+  "wbActiveMaxMs": 300000,
+  "workRestMsg": "已经连着干了一阵了，起来动一动吧。",
+  "workRestGoalMin": 60,
+  "workRestGapMin": 20
+}

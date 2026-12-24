@@ -50,3 +50,34 @@ Windows“设置 → 应用”找到 Jett Companion 卸载，或开始菜单点�
 人物和技能资源沿用项目已有素材，角色相关权利属于各自权利人，本项目不代表游戏官方。
 Python、Qt/PySide 和所需运行库已捆绑；第三方说明与许可证见安装目录 _internal 下的 THIRD_PARTY_NOTICES.txt 和 licenses。
 实际验收结果见随包“发布测试报告.txt”；未验证的环境和真实付费模型调用会明确列出。
+
+## 从源码运行
+
+在 Windows x64 上安装 Python 3.13，下载并解压[本仓库源码](https://github.com/zkx835/JettCompanion/archive/refs/heads/main.zip)，在含有 README.md 的目录打开 PowerShell。以下命令使用独立虚拟环境，运行数据写入本地的 .local-data 文件夹。
+
+```powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe src/run.py --data-dir .local-data
+```
+
+入口为 [run.py](src/run.py)。[engine](src/engine) 包含动画、技能、聊天与工具模块，[pets/jett](src/pets/jett) 包含默认配置和图集。双击桌宠打开聊天框，按需配置模型。请勿将个人密钥或运行数据提交到仓库。
+
+## 回归测试与打包
+
+关闭桌宠后，在同一目录运行测试。测试脚本会编译源码，并在离屏模式下执行九组测试，结果保存在 src/BUILD_REPORT.json 和对应的日志文件里。
+
+```powershell
+.\.venv\Scripts\python.exe src/build.py
+```
+
+如需生成独立程序，先安装打包依赖，再运行 PyInstaller。生成安装包还需要 Inno Setup 6.7.3，将其 ISCC.exe 所在目录加入 PATH 后执行最后一行。
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install PyInstaller==6.22.3
+.\.venv\Scripts\python.exe -m pip install --no-deps PySide6==6.11.2
+.\.venv\Scripts\python.exe -m PyInstaller --clean --distpath app --workpath build JettCompanion.spec
+ISCC.exe setup.iss
+```
+
+独立程序位于 app/JettCompanion，安装包位于 candidate。第三方组件及许可见 [THIRD_PARTY_NOTICES.txt](src/THIRD_PARTY_NOTICES.txt) 和 [licenses](src/licenses)。

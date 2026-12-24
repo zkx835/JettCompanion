@@ -1,0 +1,18 @@
+Jett Companion 1.0.0 — third-party notices
+
+This is an unofficial fan desktop companion. Character artwork and character-related rights belong to their respective rights holders. No official endorsement is implied.
+
+Python 3.13: Python Software Foundation license, see licenses/Python-LICENSE.txt.
+PySide6 / Shiboken6 / Qt 6.11.2: the upstream packages offer an LGPLv3 option. The application uses dynamic, separately replaceable Qt/PySide libraries in _internal, not static Qt linkage. LGPLv3/GPLv3 license texts and upstream notices are included under licenses. The commercial alternative license shipped by upstream is also retained; this build uses the open-source option.
+Corresponding Qt/PySide upstream sources:
+https://code.qt.io/cgit/qt/qtbase.git/tag/?h=v6.11.2
+https://code.qt.io/cgit/pyside/pyside-setup.git/tag/?h=v6.11.2
+https://download.qt.io/official_releases/qt/6.11/6.11.2/submodules/
+You may replace the dynamic libraries with ABI-compatible modified builds; this application does not prohibit reverse engineering for debugging such modifications.
+
+PyInstaller 6.22.3: GPLv2 with the bootloader exception allowing redistribution of bundled applications; see licenses/pyinstaller.
+OpenSSL: see licenses/OpenSSL-LICENSE.txt. Qt uses Windows Schannel when available; Python HTTPS also includes its required SSL libraries.
+Qt's third-party components: original copyright/license/attribution texts collected from Qt 6.11.2 are retained in licenses/QtThirdParty. Sources and SHA256 digests are listed in licenses/UPSTREAM_SOURCES.json.
+Microsoft Visual C++ runtime DLLs are included as dependencies of the upstream Python/Qt binaries. Windows system components remain supplied by Windows.
+
+No API keys, account tokens, user databases or chat transcripts are included.
